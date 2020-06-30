@@ -4,3 +4,4 @@
 - [Sanne 't Hooft](https://github.com/Coenmathijssen/weekly-nerd-1920/wiki/Workshop-bij-Funda)
 
 ## Eigen artikelen
+- ES20
