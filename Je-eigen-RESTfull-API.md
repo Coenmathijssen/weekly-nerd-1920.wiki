@@ -264,3 +264,16 @@ router
 
 ## Deployen
 Onze API is nu klaar en functioneel! Veel simpeler dan ik had gedacht eigenlijk. Nu is het nog zaak om hem op Heroku te deployen om het echt functioneel te krijgen. Hiervoor doe je het volgende:
+Deploy website on Heroku:
+
+1. Ga naar https://www.heroku.com/ en log in (of creëer account)
+2. Creëer een nieuwe app
+3. Connect de Git repo met je Heroku. Zet de code eerst op Github als je dat nog niet hebt gedaan
+4. Run de installatie commands in je terminal (staat op Heroku uitgelegd).
+
+Nu is de API werkend en wel!
+
+## Bronnen 
+- _Buckler, C. (2020, 17 juni). What Is a REST API? — SitePoint. Geraadpleegd op 30 juni 2020, van https://www.sitepoint.com/developers-rest-api/_ <br>
+- _Bugler, C. (2020, 5 februari). RESTful API design with Node.js | Hacker Noon. Geraadpleegd op 30 juni 2020, van https://hackernoon.com/restful-api-design-with-node-js-26ccf66eab09_ <br>
+- _Bliss, A. (2020, 15 juni). How to Build a RESTful API in Node.js (with Express.js). Geraadpleegd op 30 juni 2020, van https://rapidapi.com/blog/nodejs-express-rest-api-example/_
