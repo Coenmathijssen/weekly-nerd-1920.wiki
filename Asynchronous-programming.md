@@ -195,11 +195,11 @@ Doordat de promises asynchroon werken, zijn de console.log's misschien anders da
 3. `// Hey friend, I have a new black playstation console`
 
 ### ES7 Async await 
-Met ES7 is ook `async await` en `try` en `catch` geïntroduceerd, welke heet nog leesbaarder maakt. In het volgende deel ga ik dieper in op async await, maar om dit voorbeeld nog even te herschrijven met de nog leesbaardere ES7 syntax:
+Met ES7 is ook `async await` en `try` en `catch` geïntroduceerd, welke het nog leesbaarder maakt. In het volgende deel ga ik dieper in op async await, maar om dit voorbeeld nog even te herschrijven met de nog leesbaardere ES7 syntax:
 
 ```javascript
 // ES7: volledige voorbeeld
-const isMomHappy = true;
+const isMomHappy = true
 
 // Promise
 const willIGetNewConsole = new Promise(
@@ -211,8 +211,8 @@ const willIGetNewConsole = new Promise(
             };
             resolve(console);
         } else {
-            const reason = new Error('streek uitgehaald');
-            reject(reason);
+            const reason = new Error('streek uitgehaald')
+            reject(reason)
         }
 
     }
@@ -224,29 +224,29 @@ async function showOff(console) {
         (resolve, reject) => {
             const message = `hey friend, I have a new ${console.color} ${console.brand} console!`
 
-            resolve(message);
+            resolve(message)
         }
-    );
-};
+    )
+}
 
 // call our promise in ES7 async await style
 async function askMom() {
     try {
-        console.log('before asking Mom');
+        console.log('before asking Mom')
 
-        let phone = await willIGetNewConsole;
-        let message = await showOff(console);
+        let phone = await willIGetNewConsole
+        let message = await showOff(console)
 
-        console.log(message);
-        console.log('after asking mom');
+        console.log(message)
+        console.log('after asking mom')
     }
     catch (error) {
-        console.log(error.message);
+        console.log(error.message)
     }
 }
 
 // async await it here too
 (async () => {
-    await askMom();
-})();
+    await askMom()
+})()
 ```
