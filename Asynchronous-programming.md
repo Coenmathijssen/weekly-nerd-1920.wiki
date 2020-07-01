@@ -42,3 +42,66 @@ en welke volgorde krijgen we terug?
 ```
 
 Dit komt omdat `console.log('first')` als eerste op de stack verschijnt, dus deze wordt geprint. Daarna ziet de engine de setTimeOut. Deze wordt niet door Javascript afgehandeld en wordt dus gepushed naar de WebAPI. Vervolgens gaat de stack door naar de volgende, welke `console.log('three')` is. Daarna vraagt javascript of  de `setTimeOut` al klaar is en vuurt deze af. Aangezien deze nog niet klaar is, returnt deze eerst undefined. Daarna is het wel klaar en kan de callback gemaakt worden, waardoor `console.log('second')` wordt geprint.
+
+## De verschillende manieren van asynchrone code schrijven
+Tegenwoordig heb je 3 verschillende manieren om asynchroon code te schrijven in javascript:
+- Callbacks
+- Promises
+- Async await
+
+Ik ga deze allen behandelen in dit artikel.
+
+## Callbacks
+`Callbacks` zijn functies die gebruikt worden om aan te geven wanneer de `calling instance` klaar is met zijn code afvuren en het resultaat beschikbaar is. Als een functie bijvoorbeeld heel lang bezig is. Kun je pas de volgende functie (met het resultaat) afvuren via de callback als de eerste functie klaar is. Zo voorkom je dat javascript daar eerst lang op moet gaan wachten. Een voorbeeld is altijd beter dan een uitleg, dus voila:
+
+```javascript
+function add(a, b, callback){
+  const sum = a + b;
+  callback(sum);
+}
+
+add(2, 3, (sum) => {
+  console.log('sum',sum); //sum 5
+})
+```
+
+Eerst wordt dus 2 en 3 bij elkaar opgeteld. Wanneer dat gedaan is en het resultaat 5 is berekend, wordt de callback functie aangeroepen. Hierbij kunnen we het totaal loggen, omdat deze nu beschikbaar is. **Een callback is eigenlijk niets meer dan een functie als parameter in een andere functie**. 
+
+Een ander voorbeeld:
+
+```javascript
+const getTodo = callback => {
+    setTimeout(() => {
+       callback ({ text: 'Complete Code Example' })
+    }, 2000)
+}
+getTodo(todo => {
+    console.log(todo.text)
+})
+console.log("This is the first output")
+
+// This is the first output
+// Complete code example
+```
+
+Methodes zoals `array.filter`, `array.map` en `array.reduce` maken allemaal gebruik van callback functies.
+
+Het grote probleem met deze callback functies is als er meerdere 'gechained' moeten worden. En laat dit nou heel vaak het geval zijn met complexe javascript. In dat geval wacht een callback, op een callback, op een callback, etc. Dit wordt ook wel de `callback hell` genoemd. Het werkt wel, maar is super onoverzichtelijk en moeilijk te debuggen. Een voorbeeld van hoe dat eruit komt te zien:
+
+```javascript
+getData(function(a){
+    getMoreData(a, function(b){
+        getMoreData(b, function(c){ 
+            getMoreData(c, function(d){ 
+                getMoreData(d, function(e){ 
+                    ...dit kan nog veel dieper gaan
+                })
+            })
+        })
+    })
+})
+```
+
+Gelukkig is er met ES6 iets nieuws gekomen wat ik nu ga behandelen.
+
+## Promises
