@@ -248,3 +248,9 @@ async function askMom() {
 ```
 
 De `try` en `catch` blokken gebruik je om eventuele errors af te halen die gebeuren bij het oplossen van de `willIGetNewConsole` en `showOff` promises. That's it!
+
+## Bronnen
+- _Barbour, B. (2019, 3 juni). If Javascript Is Single Threaded, How Is It Asynchronous? Geraadpleegd op 27 juni 2020, van https://dev.to/steelvoltage/if-javascript-is-single-threaded-how-is-it-asynchronous-56gd_ <br>
+- _Eschweiler, S. (2019, 31 januari). Async Programming With JavaScript — Callbacks, Promises and Async / Await. Geraadpleegd op 27 juni 2020, van https://medium.com/codingthesmartway-com-blog/async-programming-with-javascript-callbacks-promises-and-async-await-980e3f144185_ <br>
+- _Reddy, A. (2019, 22 november). Asynchronous Programming in Javascript. Geraadpleegd op 27 juni 2020, van https://dev.to/reddyaravind178/asynchronous-programming-in-javascript-5gpf_ <br>
+- _Yeen, J. (2016, 1 december). JavaScript Promises for Dummies. Geraadpleegd op 27 juni 2020, van https://scotch.io/tutorials/javascript-promises-for-dummies_
