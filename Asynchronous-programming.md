@@ -194,59 +194,57 @@ Doordat de promises asynchroon werken, zijn de console.log's misschien anders da
 2. `// after asking mom`
 3. `// Hey friend, I have a new black playstation console`
 
-### ES7 Async await 
-Met ES7 is ook `async await` en `try` en `catch` geïntroduceerd, welke het nog leesbaarder maakt. In het volgende deel ga ik dieper in op async await, maar om dit voorbeeld nog even te herschrijven met de nog leesbaardere ES7 syntax:
+## Async Await
+Met ES7 is ook `async await` en `try` en `catch` geïntroduceerd, welke het nog leesbaarder maakt. Het `async` keyword wordt gebruikt om aan te geven dat een functie wordt afgevuurd die asynchrone code uitvoert, gebaseerd op een promise. `await` geeft aan dat er op een functie gewacht moet worden voordat er verder mee gewerkt kan worden. We moeten dus wachten op de promise met await. Dus om het vorige voorbeeld nu met deze ES7 syntax te herschrijven:
 
 ```javascript
 // ES7: volledige voorbeeld
 const isMomHappy = true
 
 // Promise
-const willIGetNewConsole = new Promise(
-    (resolve, reject) => {
-        if (isMomHappy) {
-            const console = {
-                brand: 'playstation',
-                color: 'black'
-            };
-            resolve(console);
-        } else {
-            const reason = new Error('streek uitgehaald')
-            reject(reason)
-        }
-
-    }
-);
+const willIGetNewConsole = new Promise((resolve, reject) => {
+  if (isMomHappy) {
+    const console = {
+      brand: 'playstation',
+      color: 'black'
+    };
+    resolve(console);
+  } else {
+    const reason = new Error('streek uitgehaald')
+    reject(reason)
+  }
+})
 
 // 2nd promise
 async function showOff(console) {
-    return new Promise(
-        (resolve, reject) => {
-            const message = `hey friend, I have a new ${console.color} ${console.brand} console!`
-
-            resolve(message)
-        }
-    )
+  return new Promise(
+    (resolve, reject) => {
+      const message = `hey friend, I have a new ${console.color} ${console.brand} console!`
+      resolve(message)
+    }
+  )
 }
 
-// call our promise in ES7 async await style
+// Onze promise wordt afgevuurd in async await stijl
 async function askMom() {
-    try {
-        console.log('before asking Mom')
+  try {
+    console.log('before asking Mom')
 
-        let phone = await willIGetNewConsole
-        let message = await showOff(console)
+    let phone = await willIGetNewConsole
+    let message = await showOff(console)
 
-        console.log(message)
-        console.log('after asking mom')
-    }
-    catch (error) {
-        console.log(error.message)
-    }
+    console.log(message)
+    console.log('after asking mom')
+  }
+  catch (error) {
+    console.log(error.message)
+  }
 }
 
-// async await it here too
+// async await het hier ook
 (async () => {
     await askMom()
 })()
 ```
+
+De `try` en `catch` blokken gebruik je om eventuele errors af te halen die gebeuren bij het oplossen van de `willIGetNewConsole` en `showOff` promises. That's it!
