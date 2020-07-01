@@ -105,3 +105,148 @@ getData(function(a){
 Gelukkig is er met ES6 iets nieuws gekomen wat ik nu ga behandelen.
 
 ## Promises
+Javascript heeft sinds 2015 promises geïntroduceerd. Dit is een native javascript feature die het schrijven en lezen van asynchrone code een stuk makkelijker en leesbaarder maakt.
+
+Een promise is het beste uit te leggen via een anekdote uit de echte wereld. Stel je voor dat je weer een kind bent. Jouw moeder belooft dat ze een nieuwe spelcomputer geeft volgende week. Nu kunnen er twee dingen gebeuren: zij kan je volgende week inderdaad een nieuwe spelcomputer geven, maar ze kan het ook niet doen (omdat je een streek hebt uitgehaald). Dit is een `promise` (belofte). Er zijn drie states bij een promise
+
+1. `Pending`: je weet nog niet of je die nieuwe spelcomputer krijgt.
+2. `Fulfilled`: ze komt d'r belofte na en je krijgt een nieuwe.
+3. `Rejected`: door omstandigheden krijg je toch geen nieuwe.
+
+En als we dit verhaal converteren naar javascript:
+
+```javascript
+let isMomHappy = true
+
+// Promise
+const willIGetNewConsole = new Promise(
+    (resolve, reject) => { 
+        if (isMomHappy) {
+            const console = {
+                brand: 'playstation',
+                color: 'black'
+            };
+            resolve(console);
+        } else {
+            const reason = new Error('streek uitgehaald');
+            reject(reason);
+        }
+
+    }
+)
+```
+
+Een promise aanmaken heeft dus de volgende syntax:
+
+`new Promise(function (resolve, reject) { ... } );`
+
+Nu we dit hebben staan kun je er mee gaan praten. We kunnen dus een functie vragen zoals `askMom`, waarbij we de vraag van `willIGetNewPhone` kunnen stellen. Ondertussen kunnen we verder gaan met spelen (asynchroon). Wanneer er een antwoord terug is, kunnen we dit weer gebruiken. Terwijl we daar niet de hele dag op zitten te wachten. Als mam happy is, dan krijgen we het object van de console terug, anders de reden waarom ze het niet heeft gekocht.
+
+```javascript
+const willIGetNewConsole = ... 
+
+// call our promise
+const askMom = function () {
+    willIGetNewConsole
+        .then(fulfilled => {
+            // yay, you got a new console
+            console.log(fulfilled);
+             // output: { brand: 'playstation', color: 'black' }
+        })
+        .catch(error => {
+            console.log(error.message);
+             // output: 'streek uitgehaald'
+        });
+};
+
+askMom();
+```
+
+Je kan deze promises ook `chainen`. Stel je voor dat als je de playstation krijgt, dat je het dan wil laten zien aan je vrienden. Daar hebben we dan de volgende promise voor gemaakt:
+
+```javascript
+const showOff = function (console) {
+    const message = `hey friend, I have a new ${console.color} ${console.brand} console!`
+
+    return Promise.resolve(message);
+}
+```
+
+Nu we de showOff afspraak hebben gemaakt, kunnen we deze uitvoeren als mam daadwerkelijk een nieuwe console heeft gekocht. Dit ziet er binnen javascript dan zo uit:
+
+```javascript
+const askMom = function () {
+  console.log('before asking Mom')
+  willIGetNewConsole
+    .then(showOff)
+    .then(fulfilled => {
+      console.log(fulfilled) // Hey friend, I have a new black playstation console.
+    }) 
+    .catch(error => console.log(error.message)) // streek uitgehaald
+  console.log('after asking mom')
+}
+askMom()
+```
+
+Doordat de promises asynchroon werken, zijn de console.log's misschien anders dan verwacht. Het uitsloven zit in de promise en is dus asynchroon. Deze wordt dus als laatste uitgevoerd. De volgorde van de logs is:
+
+1. `// before asking Mom`
+2. `// after asking mom`
+3. `// Hey friend, I have a new black playstation console`
+
+### ES7 Async await 
+Met ES7 is ook `async await` en `try` en `catch` geïntroduceerd, welke heet nog leesbaarder maakt. In het volgende deel ga ik dieper in op async await, maar om dit voorbeeld nog even te herschrijven met de nog leesbaardere ES7 syntax:
+
+```javascript
+// ES7: volledige voorbeeld
+const isMomHappy = true;
+
+// Promise
+const willIGetNewConsole = new Promise(
+    (resolve, reject) => {
+        if (isMomHappy) {
+            const console = {
+                brand: 'playstation',
+                color: 'black'
+            };
+            resolve(console);
+        } else {
+            const reason = new Error('streek uitgehaald');
+            reject(reason);
+        }
+
+    }
+);
+
+// 2nd promise
+async function showOff(console) {
+    return new Promise(
+        (resolve, reject) => {
+            const message = `hey friend, I have a new ${console.color} ${console.brand} console!`
+
+            resolve(message);
+        }
+    );
+};
+
+// call our promise in ES7 async await style
+async function askMom() {
+    try {
+        console.log('before asking Mom');
+
+        let phone = await willIGetNewConsole;
+        let message = await showOff(console);
+
+        console.log(message);
+        console.log('after asking mom');
+    }
+    catch (error) {
+        console.log(error.message);
+    }
+}
+
+// async await it here too
+(async () => {
+    await askMom();
+})();
+```
